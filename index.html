@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinnacle Growth — Websites, SEO, Google Ads & Meta Ads</title>
+<meta name="description" content="Pinnacle Growth builds high-converting websites and runs SEO, Google Ads and Meta Ads campaigns that turn clicks into customers.">
+
+<style>
+  :root{
+    --ink:#12161C;
+    --panel:#1B212B;
+    --panel-2:#222937;
+    --paper:#F5F3EE;
+    --signal:#00D9A3;
+    --signal-dim:#0AA37C;
+    --amber:#FFB627;
+    --slate:#8B93A1;
+    --line: rgba(255,255,255,0.08);
+    --mono: 'DM Mono', 'Courier New', monospace;
+    --display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius: 14px;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  section{ padding:96px 0; position:relative; }
+  h1,h2,h3,h4{ font-family:var(--display); font-weight:600; letter-spacing:-0.02em; }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:1px; background:var(--signal);
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px;
+    cursor:pointer; border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    font-family:var(--body);
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--signal); color:#08130F; }
+  .btn-primary:hover{ box-shadow:0 0 0 6px rgba(0,217,163,0.14); }
+  .btn-outline{ background:transparent; color:var(--paper); border-color:var(--line); }
+  .btn-outline:hover{ border-color:var(--signal); color:var(--signal); }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(18,22,28,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; padding:18px 24px; }
+  .logo{ font-family:var(--display); font-size:20px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .logo span{ color:var(--signal); }
+  .nav-links{ display:flex; gap:34px; align-items:center; }
+  .nav-links a{ font-size:14.5px; color:var(--slate); font-weight:500; transition:color .15s; }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-cta{ display:flex; gap:12px; align-items:center; }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .burger span{ width:24px; height:2px; background:var(--paper); display:block; }
+
+  /* ===== HERO ===== */
+  .hero{ padding:170px 0 100px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center; }
+  .hero h1{ font-size:clamp(34px,4.6vw,58px); line-height:1.06; margin-bottom:22px; }
+  .hero h1 em{ font-style:normal; color:var(--signal); }
+  .hero p.lead{ color:var(--slate); font-size:17.5px; max-width:480px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:40px; }
+  .trust-row{ display:flex; gap:28px; flex-wrap:wrap; color:var(--slate); font-size:13px; font-family:var(--mono); }
+  .trust-row b{ color:var(--paper); }
+
+  /* dashboard signature */
+  .dash{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line); border-radius:20px; padding:26px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .dash-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .dash-top .dot-row{ display:flex; gap:6px; }
+  .dash-top .dot-row span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .dash-title{ font-family:var(--mono); font-size:12px; color:var(--slate); letter-spacing:.08em; }
+  .metric-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+  .metric{ background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .metric .val{ font-family:var(--mono); font-size:22px; color:var(--signal); font-weight:500; }
+  .metric .lbl{ font-size:11px; color:var(--slate); margin-top:4px; }
+  .chart-box{ background:rgba(255,255,255,0.02); border:1px solid var(--line); border-radius:12px; padding:14px 14px 6px; }
+  .chart-box svg{ width:100%; height:140px; display:block; }
+  .chart-caption{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:var(--slate); margin-top:8px; padding-bottom:6px;}
+
+  /* ===== MARQUEE ===== */
+  .marquee-wrap{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; overflow:hidden; background:var(--panel); }
+  .marquee{ display:flex; gap:60px; white-space:nowrap; animation:scroll 22s linear infinite; width:max-content; }
+  .marquee span{ font-family:var(--mono); font-size:13px; color:var(--slate); letter-spacing:.06em; }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== SERVICES ===== */
+  .services-head{ text-align:left; max-width:640px; margin-bottom:52px; }
+  .services-head h2{ font-size:clamp(28px,3.4vw,40px); margin-bottom:14px; }
+  .services-head p{ color:var(--slate); font-size:16px; }
+  .service-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .service-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 22px; transition:transform .22s ease, border-color .22s ease;
+    position:relative; overflow:hidden;
+  }
+  .service-card:hover{ transform:translateY(-6px); border-color:var(--signal-dim); }
+  .service-card .icon{ width:42px; height:42px; margin-bottom:20px; }
+  .service-card h3{ font-size:19px; margin-bottom:10px; }
+  .service-card p{ color:var(--slate); font-size:14.5px; margin-bottom:16px; }
+  .service-card .tag{ font-family:var(--mono); font-size:11px; color:var(--amber); }
+
+  /* ===== PROCESS ===== */
+  .process{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .process-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:50px; }
+  .stage{ padding:0 22px; border-left:1px solid var(--line); position:relative; }
+  .stage:first-child{ border-left:none; padding-left:0; }
+  .stage .status{ font-family:var(--mono); font-size:11px; color:var(--signal); text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; display:inline-block; padding:4px 10px; border:1px solid var(--signal-dim); border-radius:999px; }
+  .stage h4{ font-size:18px; margin-bottom:10px; }
+  .stage p{ color:var(--slate); font-size:14px; }
+
+  /* ===== RESULTS / STATS ===== */
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+  .stat-num{ font-family:var(--mono); font-size:40px; color:var(--signal); font-weight:500; }
+  .stat-lbl{ color:var(--slate); font-size:13.5px; margin-top:6px; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .testi{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+  .testi p.quote{ font-size:15px; color:#DADDE3; margin-bottom:20px; line-height:1.6; }
+  .testi .who{ display:flex; align-items:center; gap:12px; }
+  .avatar{ width:38px; height:38px; border-radius:50%; background:var(--signal); color:#08130F; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:14px; }
+  .who .name{ font-size:14px; font-weight:600; }
+  .who .role{ font-size:12px; color:var(--slate); }
+
+  /* ===== PRICING ===== */
+  .price-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .price-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:32px 26px; display:flex; flex-direction:column; }
+  .price-card.feat{ border-color:var(--signal); background:linear-gradient(180deg,rgba(0,217,163,0.08),var(--panel)); }
+  .price-card h3{ font-size:20px; margin-bottom:6px; }
+  .price-card .sub{ color:var(--slate); font-size:13.5px; margin-bottom:20px; }
+  .price-card .amount{ font-family:var(--mono); font-size:34px; margin-bottom:4px; }
+  .price-card .amount span{ font-size:14px; color:var(--slate); font-family:var(--body); }
+  .price-card ul{ margin:22px 0 26px; flex:1; }
+  .price-card li{ font-size:14px; color:#DADDE3; padding:8px 0; border-bottom:1px solid var(--line); display:flex; gap:10px; }
+  .price-card li::before{ content:'—'; color:var(--signal); }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner{
+    background:linear-gradient(120deg,#0AA37C,#00D9A3);
+    border-radius:24px; padding:60px 50px; display:flex; justify-content:space-between; align-items:center; gap:30px;
+    color:#06120D;
+  }
+  .cta-banner h2{ font-size:clamp(24px,3vw,34px); color:#06120D; max-width:480px; }
+  .cta-banner .btn-primary{ background:#06120D; color:var(--signal); }
+  .cta-banner .btn-primary:hover{ box-shadow:0 0 0 6px rgba(6,18,13,0.15); }
+
+  /* ===== FOOTER ===== */
+  footer{ border-top:1px solid var(--line); padding:60px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-grid h4{ font-size:14px; margin-bottom:16px; color:var(--paper); }
+  .footer-grid li{ margin-bottom:10px; }
+  .footer-grid a{ color:var(--slate); font-size:14px; }
+  .footer-grid a:hover{ color:var(--signal); }
+  .footer-bottom{ display:flex; justify-content:space-between; padding-top:24px; border-top:1px solid var(--line); color:var(--slate); font-size:13px; flex-wrap:wrap; gap:10px; }
+
+  /* ===== FLOATING CALL/WHATSAPP TOGGLE ===== */
+  .float-wrap{
+    position:fixed; bottom:26px; right:26px; z-index:200;
+    display:flex; flex-direction:column; align-items:flex-end; gap:12px;
+  }
+  .mode-switch{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:6px; box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  }
+  .mode-switch button{
+    border:none; background:none; cursor:pointer; padding:7px 12px; border-radius:999px;
+    font-family:var(--mono); font-size:11.5px; color:var(--slate); display:flex; align-items:center; gap:6px;
+    transition:all .2s ease;
+  }
+  .mode-switch button.active{ background:var(--signal); color:#08130F; font-weight:600; }
+  .fab{
+    width:64px; height:64px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--signal); color:#06120D; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 12px 30px rgba(0,217,163,0.35);
+    position:relative; transition:transform .2s ease;
+  }
+  .fab:hover{ transform:scale(1.06); }
+  .fab::after{
+    content:''; position:absolute; inset:0; border-radius:50%; border:2px solid var(--signal);
+    animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{ 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(1.6); opacity:0; } }
+  .fab svg{ width:28px; height:28px; }
+  .fab-label{
+    position:absolute; right:76px; top:50%; transform:translateY(-50%);
+    background:var(--panel); border:1px solid var(--line); padding:8px 14px; border-radius:8px;
+    font-size:12.5px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .float-wrap:hover .fab-label{ opacity:1; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .service-grid{ grid-template-columns:repeat(2,1fr); }
+    .process-grid{ grid-template-columns:repeat(2,1fr); gap:30px; }
+    .stage{ border-left:none; padding-left:0; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); gap:30px; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .price-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .cta-banner{ flex-direction:column; text-align:center; }
+  }
+  @media (max-width:720px){
+    .nav-links{ position:fixed; top:64px; left:0; right:0; background:var(--ink); flex-direction:column; padding:20px 24px; border-bottom:1px solid var(--line); display:none; gap:18px; }
+    .nav-links.open{ display:flex; }
+    .burger{ display:flex; }
+    .nav-cta .btn-outline{ display:none; }
+    section{ padding:64px 0; }
+    .service-grid{ grid-template-columns:1fr; }
+    .float-wrap{ bottom:18px; right:18px; }
+    .fab{ width:56px; height:56px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Pinnacle<span>Growth</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+      <a href="#contact" class="btn btn-primary">Free audit</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Websites · SEO · Google Ads · Meta Ads</div>
+      <h1>We build the site, <em>then</em> we fill it with customers.</h1>
+      <p class="lead">Pinnacle Growth designs high-converting websites and runs the search and social campaigns that drive real traffic to them — one team, one dashboard, one number to call.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a free audit</a>
+        <a href="#services" class="btn btn-outline">See services</a>
+      </div>
+      <div class="trust-row">
+        <div><b>120+</b> campaigns managed</div>
+        <div><b>4.6x</b> average ROAS</div>
+        <div><b>38</b> industries served</div>
+      </div>
+    </div>
+
+    <div class="dash reveal">
+      <div class="dash-top">
+        <span class="dash-title">CAMPAIGN_OVERVIEW.LIVE</span>
+        <div class="dot-row"><span></span><span></span><span></span></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="val" data-count="284" data-suffix="%">0%</div><div class="lbl">Organic traffic growth</div></div>
+        <div class="metric"><div class="val" data-count="3" data-suffix=".8x">0x</div><div class="lbl">Return on ad spend</div></div>
+        <div class="metric"><div class="val" data-count="12" data-suffix="">0</div><div class="lbl">Keywords ranking #1</div></div>
+      </div>
+      <div class="chart-box">
+        <svg viewBox="0 0 320 140" preserveAspectRatio="none">
+          <polyline id="growthLine" points="0,120 40,110 80,95 120,100 160,75 200,60 240,45 280,30 320,15"
+            fill="none" stroke="#00D9A3" stroke-width="2.5"/>
+          <polygon points="0,120 40,110 80,95 120,100 160,75 200,60 240,45 280,30 320,15 320,140 0,140"
+            fill="url(#g1)" opacity="0.5"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00D9A3" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#00D9A3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="chart-caption"><span>Week 1</span><span>Week 12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>E-COMMERCE</span><span>REAL ESTATE</span><span>HEALTHCARE</span><span>SAAS</span><span>EDUCATION</span><span>D2C RETAIL</span><span>HOSPITALITY</span><span>LOCAL SERVICES</span>
+    <span>E-COMMERCE</span><span>REAL ESTATE</span><span>HEALTHCARE</span><span>SAAS</span><span>EDUCATION</span><span>D2C RETAIL</span><span>HOSPITALITY</span><span>LOCAL SERVICES</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>Four services, one growth engine.</h2>
+      <p>Each one works alone. Together they compound — a fast site, found on search, backed by ads that pay for themselves.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#00D9A3" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+        <h3>Website Design</h3>
+        <p>Fast, mobile-first websites built to convert visitors into enquiries — not just look good.</p>
+        <span class="tag">01 · FOUNDATION</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#00D9A3" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>SEO</h3>
+        <p>Technical fixes, content strategy and link building that move you up the page — and keep you there.</p>
+        <span class="tag">02 · VISIBILITY</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#00D9A3" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        <h3>Google Ads</h3>
+        <p>Search, Shopping and Performance Max campaigns tuned weekly for cost-per-lead, not just clicks.</p>
+        <span class="tag">03 · INTENT</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#00D9A3" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.2" cy="7.8" r="0.6" fill="#00D9A3"/></svg>
+        <h3>Meta Ads</h3>
+        <p>Instagram and Facebook creative and targeting built to stop the scroll and start the conversation.</p>
+        <span class="tag">04 · REACH</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="services-head reveal" style="margin-bottom:0;">
+      <div class="eyebrow">How we start</div>
+      <h2>From first call to first lead.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="stage reveal">
+        <span class="status">Audit</span>
+        <h4>We check your pulse</h4>
+        <p>Site speed, rankings, ad accounts and competitors — a full report within 3 days, free of charge.</p>
+      </div>
+      <div class="stage reveal">
+        <span class="status">Strategy</span>
+        <h4>We set the target</h4>
+        <p>Clear goals for traffic, cost-per-lead and revenue, agreed with you before a rupee is spent.</p>
+      </div>
+      <div class="stage reveal">
+        <span class="status">Launch</span>
+        <h4>We go live</h4>
+        <p>Website, SEO fixes and ad campaigns roll out together so momentum builds from day one.</p>
+      </div>
+      <div class="stage reveal">
+        <span class="status">Scale</span>
+        <h4>We double down</h4>
+        <p>Weekly optimisation on what's working, and a monthly report you can actually read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div class="eyebrow">Track record</div>
+      <h2>Numbers our clients check every Monday.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num" data-count="120" data-suffix="+">0</div><div class="stat-lbl">Campaigns managed</div></div>
+      <div class="reveal"><div class="stat-num" data-count="4" data-suffix=".6x">0x</div><div class="stat-lbl">Average ROAS</div></div>
+      <div class="reveal"><div class="stat-num" data-count="92" data-suffix="%">0%</div><div class="stat-lbl">Clients retained past year 1</div></div>
+      <div class="reveal"><div class="stat-num" data-count="38" data-suffix="">0</div><div class="stat-lbl">Industries served</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div class="eyebrow">Client word</div>
+      <h2>What it sounds like on their end.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <p class="quote">"Our Google Ads cost-per-lead dropped by half in six weeks. The reporting is the first one I've actually understood."</p>
+        <div class="who"><div class="avatar">R</div><div><div class="name">Rohan Mehta</div><div class="role">Founder, home interiors studio</div></div></div>
+      </div>
+      <div class="testi reveal">
+        <p class="quote">"They rebuilt our site and got us ranking on page one for our top three keywords inside four months."</p>
+        <div class="who"><div class="avatar">S</div><div><div class="name">Sana Qureshi</div><div class="role">Clinic owner</div></div></div>
+      </div>
+      <div class="testi reveal">
+        <p class="quote">"Meta Ads finally feel worth the spend — creative that matches our brand, not stock templates."</p>
+        <div class="who"><div class="avatar">A</div><div><div class="name">Arjun Nair</div><div class="role">D2C skincare brand</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div class="eyebrow">Packages</div>
+      <h2>Pick a starting point — every plan can grow.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Launch</h3>
+        <div class="sub">For new businesses that need a foundation</div>
+        <div class="amount">₹15,000<span>/one-time</span></div>
+        <ul>
+          <li>5-page responsive website</li>
+          <li>On-page SEO setup</li>
+          <li>Google Business Profile setup</li>
+          <li>1 month of support</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choose Launch</a>
+      </div>
+      <div class="price-card feat reveal">
+        <h3>Growth</h3>
+        <div class="sub">Our most-picked plan</div>
+        <div class="amount">₹25,000<span>/month</span></div>
+        <ul>
+          <li>Everything in Launch</li>
+          <li>Ongoing SEO & content</li>
+          <li>Google Ads management</li>
+          <li>Meta Ads management</li>
+          <li>Monthly performance report</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Choose Growth</a>
+      </div>
+      <div class="price-card reveal">
+        <h3>Scale</h3>
+        <div class="sub">For teams ready to push spend</div>
+        <div class="amount">Custom<span>/quote</span></div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Dedicated account manager</li>
+          <li>Weekly optimisation calls</li>
+          <li>Landing page A/B testing</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <h2>Ready to see your own dashboard fill up like that?</h2>
+      <a href="#" id="ctaWhatsapp" class="btn btn-primary">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">Pinnacle<span>Growth</span></a>
+        <p style="color:var(--slate); font-size:14px; margin-top:14px; max-width:280px;">Websites, SEO, Google Ads and Meta Ads for businesses that want to be found — and chosen.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Google Ads</a></li>
+          <li><a href="#services">Meta Ads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919277324502">+91 92773 24502</a></li>
+          <li><a href="mailto:hello@pinnaclegrowth.in">hello@pinnaclegrowth.in</a></li>
+          <li>Mon – Sat, 10am – 7pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pinnacle Growth. All rights reserved.</span>
+      <span>Made for businesses who'd rather be busy than invisible.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Call / WhatsApp toggle -->
+<div class="float-wrap">
+  <div class="mode-switch" role="group" aria-label="Choose contact method">
+    <button id="callModeBtn" class="active" type="button">📞 Call</button>
+    <button id="msgModeBtn" type="button">💬 Message</button>
+  </div>
+  <div style="position:relative;">
+    <span class="fab-label" id="fabLabel">Call +91 92773 24502</span>
+    <button class="fab" id="fabBtn" type="button" aria-label="Contact us">
+      <svg id="fabIconCall" viewBox="0 0 24 24" fill="none" stroke="#06120D" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c1 .4 2 .6 3 .7a2 2 0 0 1 1.6 2Z"/></svg>
+      <svg id="fabIconMsg" viewBox="0 0 24 24" fill="none" stroke="#06120D" stroke-width="1.8" style="display:none;"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // ---- Mobile nav ----
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Animated counters ----
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = target % 1 !== 0;
+        let current = 0;
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          current = target * eased;
+          el.textContent = (isDecimal ? current.toFixed(1) : Math.round(current)) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => counterIO.observe(el));
+
+  // ---- WhatsApp / Call floating toggle ----
+  const PHONE = '919277324502'; // country code + number
+  const callModeBtn = document.getElementById('callModeBtn');
+  const msgModeBtn = document.getElementById('msgModeBtn');
+  const fabBtn = document.getElementById('fabBtn');
+  const fabLabel = document.getElementById('fabLabel');
+  const fabIconCall = document.getElementById('fabIconCall');
+  const fabIconMsg = document.getElementById('fabIconMsg');
+  let mode = 'call';
+
+  function setMode(newMode) {
+    mode = newMode;
+    if (mode === 'call') {
+      callModeBtn.classList.add('active');
+      msgModeBtn.classList.remove('active');
+      fabIconCall.style.display = 'block';
+      fabIconMsg.style.display = 'none';
+      fabLabel.textContent = 'Call +91 92773 24502';
+    } else {
+      msgModeBtn.classList.add('active');
+      callModeBtn.classList.remove('active');
+      fabIconCall.style.display = 'none';
+      fabIconMsg.style.display = 'block';
+      fabLabel.textContent = 'WhatsApp us';
+    }
+  }
+  callModeBtn.addEventListener('click', () => setMode('call'));
+  msgModeBtn.addEventListener('click', () => setMode('message'));
+
+  fabBtn.addEventListener('click', () => {
+    if (mode === 'call') {
+      window.location.href = `tel:+${PHONE}`;
+    } else {
+      const text = encodeURIComponent("Hi Pinnacle Growth, I'd like a free audit for my website.");
+      window.open(`https://wa.me/${PHONE}?text=${text}`, '_blank');
+    }
+  });
+
+  document.getElementById('ctaWhatsapp').addEventListener('click', (e) => {
+    e.preventDefault();
+    const text = encodeURIComponent("Hi Pinnacle Growth, I'd like a free audit for my website.");
+    window.open(`https://wa.me/${PHONE}?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
